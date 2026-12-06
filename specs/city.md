@@ -39,7 +39,7 @@ A person is a resident of a city once both of these are on the city's chain:
 - a **join**: a record of the person, written to the city, that says the person joins;
 - an **admission**: either a record of the same content, signed by a coordinator in office or by the city itself, that lists the join in `prev`; or an invitation that the join lists in `prev` and carries the secret of (see Invitations).
 
-The person is a resident from the later of the two. A resident leaves with a record of their own that says they leave. Leaving takes effect at once and ends every role the person holds.
+The person is a resident from the later of the two. A resident leaves with a record of their own that says they leave, or when the coordinators vote that they leave (see Rules). Leaving takes effect at once and ends every role the person holds. A person who has left may join again, and needs an admission as anyone does.
 
 ## Invitations
 
@@ -71,7 +71,7 @@ Residents and roles are stated in records of type `city/role`, written to the ci
 
 - `who` (string, required): the DID of the person concerned.
 - `kind` (string, required): `resident`, `coordinator`, `curator` or `inviter`.
-- `ok` (boolean, required): `true` to join or take the role, `false` to leave or give it up.
+- `ok` (boolean, required): `true` to join or take the role, `false` to leave or give it up, or, in a vote, to have the person leave or give it up.
 - `code` (bytes, optional): in a join only, the secret of the invitation it uses.
 
 A join is a `city/role` record whose `by` and `who` are the same person, with `kind` `resident` and `ok` `true`. An admission by a coordinator or the city has the same body, with the person in `who`.
@@ -82,14 +82,15 @@ Software ignores a `city/role` record with a `kind` it does not know.
 
 ## Rules
 
-Six rules give the records on a city's chain their effect:
+Seven rules give the records on a city's chain their effect:
 
 1. **Order.** Records take effect one after another, in the order of the chain (see The Chain). Each is judged by the state that the records before it have produced: who is a resident, who holds which role, and which proposals are open. A record that no rule gives effect to has no effect, and stays on the chain.
 2. **The city.** A record whose `by` is the city's DID takes effect at once. It may admit anyone as a resident, appoint any resident to a role, and dismiss anyone from a role.
-3. **Residents.** A person becomes a resident with a join and an admission, and leaves with a record of their own (see Residents). Only a resident holds a role, and leaving ends every role the person holds.
+3. **Residents.** A person becomes a resident with a join and an admission, and leaves with a record of their own (see Residents) or by a vote (rule 7). Only a resident holds a role, and leaving ends every role the person holds.
 4. **Curators and inviters.** A record by a coordinator in office appoints a resident to the role, or dismisses someone from it, at once.
 5. **Coordinators.** A record by a coordinator in office about another person's coordinator role is a vote. The first vote about a person and a direction (`who`, with `ok` `true` or `false`) opens a **proposal**; later votes by other coordinators with the same `who`, `kind` and `ok` count for it. The number of coordinators, `n`, is the number in office just before the proposal on the chain, and the proposal passes with `n / 2 + 1` votes, the division rounded down: 1 of 1, 2 of 2, 2 of 3, 3 of 4, 3 of 5. It takes effect with the vote that reaches that number. It closes when 14 days have passed since its `at`, and a vote with a later `at` does not count.
 6. **Giving up.** Anyone may give up a role they hold, with a record of their own that has their DID in `who` and `ok` `false`. It takes effect at once.
+7. **Removal.** A record by a coordinator in office with `kind` `resident` and `ok` `false`, about another person who is a resident, is a vote that the person leave. It opens a proposal, gathers votes, passes and closes as in rule 5, except that `n` does not count the person concerned. When it passes, the person leaves as with a record of their own. A proposal of this kind also closes when the person leaves.
 
 Cases these rules leave odd are not errors, as long as everyone works out the same state. A city whose last coordinator leaves has none until the city appoints one.
 
@@ -132,6 +133,8 @@ Test vectors for this specification will be published in [`vectors/`](../vectors
 
 The operator holds the city's keys and can admit, appoint and dismiss anyone at any time. Every such record has the city's DID as `by`, so anyone who works out the state can see which changes the operator made alone and which the coordinators voted for.
 
+The operator cannot make a resident leave; only the coordinators can, by vote. Votes are governance records, so who voted to have whom leave is public.
+
 The host decides which governance records it accepts, and in which order. It can refuse records or delay them, which is a denial of service, and it can give different parties different chains, which they can detect by comparing them. It cannot change a record or put one in another's place.
 
 The time of a governance record cannot be set more than 60 seconds back. A vote signed before a proposal closes but delivered after it does not count.
@@ -152,6 +155,5 @@ Records of applications that depend on a role, such as a curator's review, may l
 
 Questions still open in this draft:
 
-- Whether a coordinator may make a resident leave.
 - Which of a host's domains its `#pol` entry names, when it claims several.
 - Whether an invitation may admit more than one person.
