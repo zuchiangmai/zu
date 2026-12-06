@@ -6,7 +6,7 @@ What each version of Zu v0.3 changed from the version before. Each version is ma
 
 Changed:
 
-- [Cities](specs/city.md): the coordinators may make a resident leave, by a vote under a new seventh rule. The vote is a `city/role` record with `kind` `resident` and `ok` `false` about another resident; it passes by majority as a coordinator's appointment does, except that the person concerned is not counted, and it closes when the person leaves. A person who has left may join again. The open question on this is answered.
+- [Cities](specs/city.md): the coordinators may make a resident leave, by a vote under a new seventh rule. The vote is a `city/role` record with `kind` `resident` and `ok` `false` about another resident; it passes by majority as a coordinator's appointment does, except that the person concerned is not counted, and it closes when the person leaves. A person who has left may join again with a new join; an admission that lists a join made before they left has no effect. The open question on this is answered.
 - [Request Authentication](specs/auth.md): a statement may name a pass in `cap`, and its `by` is then the holder's `did:key`.
 - [DIDs](specs/did.md): `did:key` is accepted for one use, as the holder of a pass. The DID documents of cities and hosts carry a `service` entry `#pol` of type `city` or `host`; the open questions on how they are marked are answered.
 - [Records](specs/record.md): a host answers a governance record of a city that does not follow the latest one, or whose time is off, with the new word `stale`.

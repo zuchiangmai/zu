@@ -39,7 +39,7 @@ A person is a resident of a city once both of these are on the city's chain:
 - a **join**: a record of the person, written to the city, that says the person joins;
 - an **admission**: either a record of the same content, signed by a coordinator in office or by the city itself, that lists the join in `prev`; or an invitation that the join lists in `prev` and carries the secret of (see Invitations).
 
-The person is a resident from the later of the two. A resident leaves with a record of their own that says they leave, or when the coordinators vote that they leave (see Rules). Leaving takes effect at once and ends every role the person holds. A person who has left may join again, and needs an admission as anyone does.
+The person is a resident from the later of the two. A resident leaves with a record of their own that says they leave, or when the coordinators vote that they leave (see Rules). Leaving takes effect at once and ends every role the person holds. A person who has left may join again with a new join, and needs an admission as anyone does; a join made before the person left admits no one.
 
 ## Invitations
 
