@@ -39,7 +39,7 @@ A person is a resident of a city once both of these are on the city's chain:
 - a **join**: a record of the person, written to the city, that says the person joins;
 - an **admission**: either a record of the same content, signed by a coordinator in office or by the city itself, that lists the join in `prev`; or an invitation that the join lists in `prev` and carries the secret of (see Invitations).
 
-The person is a resident from the later of the two. A resident leaves with a record of their own that says they leave, or when the coordinators vote that they leave (see Rules). Leaving takes effect at once and ends every role the person holds. A person who has left may join again with a new join, and needs an admission as anyone does; a join made before the person left admits no one.
+The person is a resident from the later of the two. A coordinator in office (or the city) may also reserve a place for someone yet to claim it with a **reserved invitation**, whose stand-in `did:seat:<cid>` is a resident and may hold roles until it is withdrawn or bound to a person's DID (see Invitations). A resident leaves with a record of their own that says they leave, or when the coordinators vote that they leave (see Rules). Leaving takes effect at once and ends every role the person holds. A person who has left may join again with a new join, and needs an admission as anyone does; a join made before the person left admits no one.
 
 ## Invitations
 
@@ -50,6 +50,24 @@ An **invitation** is a record of type `city/invite`, written to the city by an i
 The secret is given to the person invited, for example inside a link. How it travels is up to the software. The join of the invited person lists the invitation in `prev` and carries the secret in its `code` field.
 
 An invitation admits one person: the first join on the chain that carries its secret. It counts only if it is current at its path when the join goes on the chain (see [Records](record.md)), and its signer is an inviter or a coordinator in office at that place in the chain. The signer withdraws it by removing it. Invitations are not on the chain.
+
+A **reserved invitation** (reserved visa) is a `city/invite` record written to the city by a coordinator in office (or the city) at a key `seat:<name>`, where `<name>` is 2 to 32 characters of `a-z`, `0-9` and `-`, not beginning or ending with `-`. Besides `hash`, its body carries:
+
+- `seat` (bytes, required): the 32-byte SHA-256 hash of a 32-byte claim code derived from the invitation's secret (`sha256("pol/seat-claim:" || secret)`), so that claiming the seat does not reveal the secret `code` that a join carries.
+- `until` (integer, required): the time in milliseconds until which the seat may be claimed or assigned.
+
+A coordinator in office (or the issuer) may add another link for an unsettled reserved invitation at or before `until`, with a `city/invite` record at `seat-link:<cid>` whose body carries `hash`, `seat`, `for` (the reserved invitation's CID string) and `until`.
+
+While a reserved invitation with CID `<cid>` is current and unsettled, the stand-in `did:seat:<cid>` is a resident of the city from the invitation's `at`, may be appointed to roles on the chain, and may be named in application records as a resident is. A stand-in has no signing keys and signs no records.
+
+Four record types written to the city (`to` is the city's DID, `key` is `<cid>`) act on a reserved invitation:
+
+- `seat/claim`, with `code` (bytes, required): signed at or before `until` by the person claiming the seat, where `sha256(code)` equals one of the seat's `seat` hashes.
+- `seat/assign`, with `did` (string, required): signed at or before `until` by a coordinator in office, binding the seat to a person's DID (`did:zu` or `did:web`).
+- `seat/withdraw`, with an empty map: signed by the issuer or by a coordinator in office, withdrawing the seat.
+- `seat/release`, with an empty map: signed by the person the seat was bound to, releasing its reserved `<name>` while keeping the bound identity.
+
+The first valid `seat/claim`, `seat/assign` or `seat/withdraw` (ordered by `at`, then CID) settles the reserved invitation. When settled by `seat/claim` or `seat/assign`, `did:seat:<cid>` maps to that person's DID at the settling record's `at`: `did:seat:<cid>` leaves `residents` and `roles`, the person becomes a resident and takes every role `did:seat:<cid>` held (subject to any later governance records on the chain), and software maps references to `did:seat:<cid>` to that person's DID. When settled by `seat/withdraw`, or when the `city/invite` record is not current while unsettled, `did:seat:<cid>` leaves the city and ends every role it held.
 
 ## Roles
 
@@ -69,7 +87,7 @@ The operator is not a role. The operator acts by signing with the city's keys, a
 
 Residents and roles are stated in records of type `city/role`, written to the city: `to` is the city's DID. Their bodies have these fields:
 
-- `who` (string, required): the DID of the person concerned.
+- `who` (string, required): the DID of the person concerned, or `did:seat:<cid>` for an unsettled reserved invitation.
 - `kind` (string, required): `resident`, `coordinator`, `curator` or `inviter`.
 - `ok` (boolean, required): `true` to join or take the role, `false` to leave or give it up, or, in a vote, to have the person leave or give it up.
 - `code` (bytes, optional): in a join only, the secret of the invitation it uses.
@@ -86,9 +104,9 @@ Seven rules give the records on a city's chain their effect:
 
 1. **Order.** Records take effect one after another, in the order of the chain (see The Chain). Each is judged by the state that the records before it have produced: who is a resident, who holds which role, and which proposals are open. A record that no rule gives effect to has no effect, and stays on the chain.
 2. **The city.** A record whose `by` is the city's DID takes effect at once. It may admit anyone as a resident, appoint any resident to a role, and dismiss anyone from a role.
-3. **Residents.** A person becomes a resident with a join and an admission, and leaves with a record of their own (see Residents) or by a vote (rule 7). Only a resident holds a role, and leaving ends every role the person holds.
+3. **Residents.** A person becomes a resident with a join and an admission, or when a reserved invitation settles to their DID; an unsettled reserved invitation's stand-in `did:seat:<cid>` is also a resident from the invitation's `at` until withdrawn or settled (see Invitations). A resident leaves with a record of their own (see Residents), by a vote (rule 7), or when an unsettled reserved invitation is withdrawn. Only a resident holds a role, and leaving ends every role the resident holds.
 4. **Curators and inviters.** A record by a coordinator in office appoints a resident to the role, or dismisses someone from it, at once.
-5. **Coordinators.** A record by a coordinator in office about another person's coordinator role is a vote. The first vote about a person and a direction (`who`, with `ok` `true` or `false`) opens a **proposal**; later votes by other coordinators with the same `who`, `kind` and `ok` count for it. The number of coordinators, `n`, is the number in office just before the proposal on the chain, and the proposal passes with `n / 2 + 1` votes, the division rounded down: 1 of 1, 2 of 2, 2 of 3, 3 of 4, 3 of 5. It takes effect with the vote that reaches that number. It closes when 14 days have passed since its `at`, and a vote with a later `at` does not count.
+5. **Coordinators.** A record by a coordinator in office about another resident's coordinator role is a vote. The first vote about a target and a direction (`who`, with `ok` `true` or `false`) opens a **proposal**; later votes by other coordinators with the same `who`, `kind` and `ok` count for it. The number of coordinators, `n`, is the number of key-holding coordinators (`did:zu` or `did:web`, excluding unsettled `did:seat:<cid>` stand-ins) in office just before the proposal on the chain, and the proposal passes with `n / 2 + 1` votes, the division rounded down: 1 of 1, 2 of 2, 2 of 3, 3 of 4, 3 of 5. It takes effect with the vote that reaches that number. It closes when 14 days have passed since its `at`, and a vote with a later `at` does not count.
 6. **Giving up.** Anyone may give up a role they hold, with a record of their own that has their DID in `who` and `ok` `false`. It takes effect at once.
 7. **Removal.** A record by a coordinator in office with `kind` `resident` and `ok` `false`, about another person who is a resident, is a vote that the person leave. It opens a proposal, gathers votes, passes and closes as in rule 5, except that `n` does not count the person concerned. When it passes, the person leaves as with a record of their own. A proposal of this kind also closes when the person leaves.
 
@@ -115,7 +133,7 @@ A record signed while offline waits on the device until it can be delivered, and
 
 ## Working Out the State
 
-To work out who is a resident and who holds which role, software fetches every governance record of the city, with `to=<city>&type=city/role&all` (see [Queries](query.md)), orders them by `prev` into the chain, and applies the Rules from the first record to the last.
+To work out who is a resident, who holds which role, and which `did:seat:<cid>` stand-ins map to which person DIDs, software fetches every governance record of the city (`to=<city>&type=city/role&all`), the city's current invitations (`to=<city>&type=city/invite`), and its seat settlement records (`seat/claim`, `seat/assign`, `seat/withdraw` and `seat/release` with `to=<city>`; see [Queries](query.md)), orders the governance records by `prev` into the chain, and applies the Rules and reserved-invitation settlements in order from the first record to the last.
 
 Software that holds the same chain reaches the same state. Two governance records that list the same record as the one before them show that the host has erred.
 
@@ -143,7 +161,7 @@ Someone who has a person's key can act as the person until the key is removed fr
 
 Governance records are public. Anyone who holds them sees who lives in the city, who holds which role, who proposed what and who voted for it.
 
-The secret of an invitation is carried by the join that uses it, and so is public once the invitation is spent. Whoever holds an invitation's secret before that can use it.
+The secret of an invitation is carried by the join that uses it, and so is public once the invitation is spent. Whoever holds an invitation's secret before that can use it. A reserved invitation's `seat/claim` carries only the derived claim code rather than the secret itself. Because an unsettled `did:seat:<cid>` stand-in holds no signing key, it is excluded from the coordinator vote count `n` until settled to a person's DID, so an unclaimed reserved invitation cannot stall coordinator votes.
 
 ## Possible Future Changes
 

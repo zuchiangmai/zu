@@ -6,6 +6,7 @@ What each version of Zu v0.3 changed from the version before. Each version is ma
 
 Changed:
 
+- [Cities](specs/city.md): a coordinator may open a reserved invitation (`city/invite` at `seat:<name>`, with `seat` and `until`, plus `seat-link:<cid>` links), whose stand-in `did:seat:<cid>` enters `residents` and may hold roles on the governance chain while excluding unsettled stand-ins from the coordinator vote count `n`. Settling a reserved invitation with `seat/claim` or `seat/assign` transfers residency and held roles to the person's DID and maps `did:seat:<cid>` to that DID across the city and its applications; `seat/withdraw` ends the stand-in's residency and roles.
 - [Cities](specs/city.md): the coordinators may make a resident leave, by a vote under a new seventh rule. The vote is a `city/role` record with `kind` `resident` and `ok` `false` about another resident; it passes by majority as a coordinator's appointment does, except that the person concerned is not counted, and it closes when the person leaves. A person who has left may join again with a new join; an admission that lists a join made before they left has no effect. The open question on this is answered.
 - [Request Authentication](specs/auth.md): a statement may name a pass in `cap`, and its `by` is then the holder's `did:key`.
 - [DIDs](specs/did.md): `did:key` is accepted for one use, as the holder of a pass. The DID documents of cities and hosts carry a `service` entry `#pol` of type `city` or `host`; the open questions on how they are marked are answered.
