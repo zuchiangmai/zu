@@ -1,0 +1,813 @@
+{
+  "valid": {
+    "plain": {"id": "zu://did:zu:ewvi7nxzyoun6zhxrhs64oiz/work/note/draft", "type": "CreativeWork", "name": "Notebook"},
+    "forum": {
+      "id": "zu://did:web:desk.example/ev/event/forum",
+      "type": "Event",
+      "name": "Public memory",
+      "performer": [
+        {
+          "name": "Alice",
+          "did": "did:seat:bafyreiaukcick4csgzcof2dkniykspgpkjct43bn2grkhwlxas7z5rguvq",
+          "type": "Person"
+        }
+      ],
+      "organizer": [
+        {"name": "Event team", "did": "did:web:desk.example", "type": "Organization"}
+      ],
+      "workFeatured": ["zu://did:web:desk.example/arc/item/talk"]
+    },
+    "talk": {
+      "id": "zu://did:web:desk.example/arc/item/talk",
+      "type": "CreativeWork",
+      "name": "A city remembers",
+      "creator": [
+        {
+          "name": "Alice",
+          "did": "did:seat:bafyreiaukcick4csgzcof2dkniykspgpkjct43bn2grkhwlxas7z5rguvq",
+          "type": "Person"
+        }
+      ],
+      "event": "zu://did:web:desk.example/ev/event/forum",
+      "creditText": "Written by Alice. Uploaded by the event team."
+    },
+    "sound": {
+      "id": "zu://did:web:media.example/arc/file/tape-session",
+      "type": "CreativeWork",
+      "name": "Live recording",
+      "creator": [
+        {"name": "Bob", "did": "did:web:bob.example", "type": "Person"}
+      ],
+      "recordedAt": "zu://did:web:desk.example/ev/event/forum",
+      "contributor": [
+        {"name": "Audio group", "type": "Organization", "roleName": "Editing"}
+      ],
+      "creditText": "Produced by Bob. Edited by the audio group."
+    },
+    "report": {
+      "id": "zu://did:web:press.example/post/note/story",
+      "type": "CreativeWork",
+      "name": "Field notes",
+      "creator": [
+        {"name": "Newsroom", "type": "Organization", "did": "did:web:press.example"}
+      ],
+      "isBasedOn": ["zu://did:web:media.example/arc/file/tape-session"],
+      "citation": ["zu://did:web:desk.example/arc/item/talk"],
+      "event": "zu://did:web:desk.example/ev/event/forum"
+    },
+    "translation": {
+      "id": "zu://did:web:words.example/arc/item/talk-en",
+      "type": "CreativeWork",
+      "name": "A city remembers in English",
+      "creator": [
+        {
+          "name": "Alice",
+          "did": "did:seat:bafyreiaukcick4csgzcof2dkniykspgpkjct43bn2grkhwlxas7z5rguvq",
+          "type": "Person"
+        }
+      ],
+      "translationOfWork": "zu://did:web:desk.example/arc/item/talk",
+      "translator": [
+        {"name": "Translators", "did": "did:web:words.example", "type": "Organization"}
+      ]
+    },
+    "photo": {
+      "id": "zu://did:web:desk.example/arc/file/photo",
+      "type": "CreativeWork",
+      "name": "Audience",
+      "event": "zu://did:web:desk.example/ev/event/forum",
+      "creditText": "Uploaded by the event team."
+    },
+    "selection": {
+      "id": "zu://did:web:edit.example/arc/channel/reader",
+      "type": "Collection",
+      "name": "Reader",
+      "creator": [
+        {"name": "Editors", "did": "did:web:edit.example", "type": "Organization"}
+      ],
+      "hasPart": [
+        "zu://did:web:desk.example/arc/item/talk",
+        "zu://did:web:media.example/arc/file/tape-session",
+        "zu://did:web:press.example/post/note/story",
+        "zu://did:web:words.example/arc/item/talk-en"
+      ]
+    },
+    "credited": {
+      "id": "zu://did:web:desk.example/arc/file/photo",
+      "type": "CreativeWork",
+      "name": "Audience",
+      "creator": [
+        {"name": "Studio", "type": "Organization"}
+      ],
+      "event": "zu://did:web:desk.example/ev/event/forum",
+      "creditText": "Photograph by Studio. Uploaded by the event team."
+    },
+    "withdrawn": {
+      "id": "zu://did:web:desk.example/arc/item/talk",
+      "type": "CreativeWork",
+      "name": "A city remembers",
+      "event": "zu://did:web:desk.example/ev/event/forum",
+      "creditText": "Uploaded by the event team."
+    },
+    "dual": {
+      "id": "zu://did:web:desk.example/ev/event/forum",
+      "type": "Event",
+      "name": "Public memory",
+      "performer": [
+        {
+          "name": "Alice",
+          "did": "did:seat:bafyreiaukcick4csgzcof2dkniykspgpkjct43bn2grkhwlxas7z5rguvq",
+          "type": "Person"
+        },
+        {"name": "Bob", "did": "did:web:bob.example", "type": "Person"}
+      ],
+      "organizer": [
+        {"did": "did:web:alice.example", "name": "A."},
+        {"name": "Event team", "did": "did:web:desk.example", "type": "Organization"}
+      ],
+      "workFeatured": ["zu://did:web:desk.example/arc/item/talk"],
+      "contributor": [
+        {"name": "Support", "type": "Organization"}
+      ],
+      "creditText": "The speaker helped organize this event."
+    },
+    "team": {
+      "id": "zu://did:web:desk.example/arc/item/talk",
+      "type": "CreativeWork",
+      "name": "A city remembers",
+      "creator": [
+        {"name": "Bob", "did": "did:web:bob.example", "type": "Person"},
+        {
+          "name": "Alice",
+          "did": "did:seat:bafyreiaukcick4csgzcof2dkniykspgpkjct43bn2grkhwlxas7z5rguvq",
+          "type": "Person"
+        },
+        {"name": "A.", "did": "did:web:alice.example", "roleName": "Illustration"},
+        {"name": "Alice", "did": "did:zu:ewvi7nxzyoun6zhxrhs64oiz"},
+        {"name": "Guest", "url": "https://authors.example/guest"}
+      ],
+      "event": "zu://did:web:desk.example/ev/event/forum",
+      "creditText": "Written by Alice. Uploaded by the event team.",
+      "contributor": [
+        {"name": "Audio group", "did": "did:web:audio.example", "roleName": "Recording advice"}
+      ]
+    },
+    "oldWord": {
+      "id": "zu://did:zu:ewvi7nxzyoun6zhxrhs64oiz/work/note/draft",
+      "type": "CreativeWork",
+      "name": "Notebook",
+      "creditText": "By Alice. Uploaded by Bob."
+    },
+    "reissued": {
+      "id": "zu://did:zu:ewvi7nxzyoun6zhxrhs64oiz/work/note/draft",
+      "type": "CreativeWork",
+      "name": "Notebook",
+      "creator": [
+        {"name": "Alice", "did": "did:seat:bafyreibxi4ep753rtxkzphwioxkwzurin5wtz57mgf5dwjldfkvsr3bxxm"}
+      ]
+    },
+    "reportBoth": {
+      "id": "zu://did:web:press.example/post/note/story",
+      "type": "CreativeWork",
+      "name": "Field notes",
+      "creator": [
+        {"name": "Newsroom", "type": "Organization", "did": "did:web:press.example"}
+      ],
+      "isBasedOn": ["zu://did:web:desk.example/arc/item/talk"],
+      "citation": ["zu://did:web:desk.example/arc/item/talk", "https://books.example/diary#page4"],
+      "event": "zu://did:web:desk.example/ev/event/forum"
+    },
+    "noorigin": {
+      "id": "zu://did:web:desk.example/arc/item/talk",
+      "type": "CreativeWork",
+      "name": "A city remembers",
+      "creator": [
+        {
+          "name": "Alice",
+          "did": "did:seat:bafyreiaukcick4csgzcof2dkniykspgpkjct43bn2grkhwlxas7z5rguvq",
+          "type": "Person"
+        }
+      ],
+      "creditText": "Written by Alice. Uploaded by the event team."
+    },
+    "signedName": {
+      "id": "zu://did:zu:ewvi7nxzyoun6zhxrhs64oiz/work/note/draft",
+      "type": "CreativeWork",
+      "name": "Notebook",
+      "creator": [
+        {"did": "did:zu:ewvi7nxzyoun6zhxrhs64oiz"}
+      ]
+    },
+    "nested": {
+      "id": "zu://did:web:edit.example/arc/channel/library",
+      "type": "Collection",
+      "name": "Library",
+      "hasPart": ["zu://did:web:edit.example/arc/channel/reader"]
+    },
+    "empty": {
+      "id": "zu://did:web:edit.example/arc/channel/reader",
+      "type": "Collection",
+      "name": "Reader",
+      "creator": [
+        {"name": "Editors", "did": "did:web:edit.example", "type": "Organization"}
+      ],
+      "hasPart": ["zu://did:web:desk.example/arc/file/photo"]
+    },
+    "noSpeaker": {
+      "id": "zu://did:web:desk.example/ev/event/forum",
+      "type": "Event",
+      "name": "Public memory",
+      "organizer": [
+        {"name": "Event team", "did": "did:web:desk.example", "type": "Organization"}
+      ]
+    },
+    "badTargets": {
+      "id": "zu://did:web:press.example/post/note/story",
+      "type": "CreativeWork",
+      "name": "Field notes",
+      "creator": [
+        {"name": "Newsroom", "type": "Organization", "did": "did:web:press.example"}
+      ],
+      "isBasedOn": ["zu://did:web:media.example/arc/file/tape-session"],
+      "citation": [
+        "zu://did:web:press.example/post/note/story",
+        "zu://did:web:desk.example/ev/event/forum",
+        "zu://did:web:desk.example/arc/item/talk"
+      ],
+      "event": "zu://did:web:desk.example/arc/item/talk"
+    }
+  },
+  "invalid": {
+    "noId": {"name": "Notebook", "type": "CreativeWork"},
+    "noType": {"id": "zu://did:zu:ewvi7nxzyoun6zhxrhs64oiz/work/note/draft", "name": "Notebook"},
+    "noName": {"id": "zu://did:zu:ewvi7nxzyoun6zhxrhs64oiz/work/note/draft", "type": "CreativeWork"},
+    "blankName": {"id": "zu://did:zu:ewvi7nxzyoun6zhxrhs64oiz/work/note/draft", "type": "CreativeWork", "name": " \t "},
+    "kindAsType": {"id": "zu://did:zu:ewvi7nxzyoun6zhxrhs64oiz/work/note/draft", "type": "arc/item", "name": "Notebook"},
+    "missingKey": {"id": "zu://did:web:desk.example/arc/item", "type": "CreativeWork", "name": "Notebook"},
+    "handle": {"id": "zu://desk.example/arc/item/one", "type": "CreativeWork", "name": "Notebook"},
+    "seatAsAuthority": {
+      "id": "zu://did:seat:bafyreiaukcick4csgzcof2dkniykspgpkjct43bn2grkhwlxas7z5rguvq/arc/item/one",
+      "type": "CreativeWork",
+      "name": "Notebook"
+    },
+    "fragment": {"id": "zu://did:web:desk.example/arc/item/talk#fragment", "type": "CreativeWork", "name": "Notebook"},
+    "noList": {
+      "id": "zu://did:zu:ewvi7nxzyoun6zhxrhs64oiz/work/note/draft",
+      "type": "CreativeWork",
+      "name": "Notebook",
+      "creator": {"name": "Bob", "did": "did:web:bob.example", "type": "Person"}
+    },
+    "emptyList": {
+      "id": "zu://did:zu:ewvi7nxzyoun6zhxrhs64oiz/work/note/draft",
+      "type": "CreativeWork",
+      "name": "Notebook",
+      "creator": []
+    },
+    "nullList": {
+      "id": "zu://did:zu:ewvi7nxzyoun6zhxrhs64oiz/work/note/draft",
+      "type": "CreativeWork",
+      "name": "Notebook",
+      "creator": null
+    },
+    "repeatedCredit": {
+      "id": "zu://did:zu:ewvi7nxzyoun6zhxrhs64oiz/work/note/draft",
+      "type": "CreativeWork",
+      "name": "Notebook",
+      "creator": [
+        {"name": "Bob", "did": "did:web:bob.example", "type": "Person"},
+        {"type": "Person", "did": "did:web:bob.example", "name": "Bob"}
+      ]
+    },
+    "repeatedTarget": {
+      "id": "zu://did:zu:ewvi7nxzyoun6zhxrhs64oiz/work/note/draft",
+      "type": "CreativeWork",
+      "name": "Notebook",
+      "isBasedOn": ["zu://did:web:desk.example/arc/file/photo", "zu://did:web:desk.example/arc/file/photo"]
+    },
+    "noIdentity": {
+      "id": "zu://did:zu:ewvi7nxzyoun6zhxrhs64oiz/work/note/draft",
+      "type": "CreativeWork",
+      "name": "Notebook",
+      "creator": [
+        {"url": "https://authors.example/anon"}
+      ]
+    },
+    "blankCredit": {
+      "id": "zu://did:zu:ewvi7nxzyoun6zhxrhs64oiz/work/note/draft",
+      "type": "CreativeWork",
+      "name": "Notebook",
+      "creator": [
+        {"name": "  "}
+      ]
+    },
+    "badType": {
+      "id": "zu://did:zu:ewvi7nxzyoun6zhxrhs64oiz/work/note/draft",
+      "type": "CreativeWork",
+      "name": "Notebook",
+      "creator": [
+        {"name": "Writer", "type": "Author"}
+      ]
+    },
+    "seatWithoutCid": {
+      "id": "zu://did:zu:ewvi7nxzyoun6zhxrhs64oiz/work/note/draft",
+      "type": "CreativeWork",
+      "name": "Notebook",
+      "creator": [
+        {"did": "did:seat:alice"}
+      ]
+    },
+    "seatWithBlobCid": {
+      "id": "zu://did:zu:ewvi7nxzyoun6zhxrhs64oiz/work/note/draft",
+      "type": "CreativeWork",
+      "name": "Notebook",
+      "creator": [
+        {"did": "did:seat:bafkreidbaxlmy5vpiabsl2knlcgoken6lp63w45ug7ofd3fehel5pjb6hu"}
+      ]
+    },
+    "keyAsPerson": {
+      "id": "zu://did:zu:ewvi7nxzyoun6zhxrhs64oiz/work/note/draft",
+      "type": "CreativeWork",
+      "name": "Notebook",
+      "creator": [
+        {"did": "did:key:example"}
+      ]
+    },
+    "blankRole": {
+      "id": "zu://did:zu:ewvi7nxzyoun6zhxrhs64oiz/work/note/draft",
+      "type": "CreativeWork",
+      "name": "Notebook",
+      "creator": [
+        {"name": "Alice", "roleName": " "}
+      ]
+    },
+    "noHost": {
+      "id": "zu://did:zu:ewvi7nxzyoun6zhxrhs64oiz/work/note/draft",
+      "type": "CreativeWork",
+      "name": "Notebook",
+      "creator": [
+        {"name": "Alice", "url": "https:///a"}
+      ]
+    },
+    "userInfo": {
+      "id": "zu://did:zu:ewvi7nxzyoun6zhxrhs64oiz/work/note/draft",
+      "type": "CreativeWork",
+      "name": "Notebook",
+      "citation": ["https://reader@books.example/note"]
+    },
+    "textCitation": {
+      "id": "zu://did:zu:ewvi7nxzyoun6zhxrhs64oiz/work/note/draft",
+      "type": "CreativeWork",
+      "name": "Notebook",
+      "citation": ["A book, p. 3"]
+    },
+    "linkAsEvent": {
+      "id": "zu://did:zu:ewvi7nxzyoun6zhxrhs64oiz/work/note/draft",
+      "type": "CreativeWork",
+      "name": "Notebook",
+      "event": "https://events.example/forum"
+    },
+    "twoOrigins": {
+      "id": "zu://did:web:media.example/arc/file/sound",
+      "type": "CreativeWork",
+      "name": "Discussion",
+      "event": "zu://did:web:desk.example/ev/event/forum",
+      "recordedAt": "zu://did:web:desk.example/ev/event/forum"
+    },
+    "eventWithCreator": {
+      "id": "zu://did:web:desk.example/ev/event/forum",
+      "type": "Event",
+      "name": "Public memory",
+      "performer": [
+        {
+          "name": "Alice",
+          "did": "did:seat:bafyreiaukcick4csgzcof2dkniykspgpkjct43bn2grkhwlxas7z5rguvq",
+          "type": "Person"
+        }
+      ],
+      "organizer": [
+        {"name": "Event team", "did": "did:web:desk.example", "type": "Organization"}
+      ],
+      "workFeatured": ["zu://did:web:desk.example/arc/item/talk"],
+      "creator": [
+        {
+          "name": "Alice",
+          "did": "did:seat:bafyreiaukcick4csgzcof2dkniykspgpkjct43bn2grkhwlxas7z5rguvq",
+          "type": "Person"
+        }
+      ]
+    },
+    "workWithOrganizer": {
+      "id": "zu://did:zu:ewvi7nxzyoun6zhxrhs64oiz/work/note/draft",
+      "type": "CreativeWork",
+      "name": "Notebook",
+      "organizer": [
+        {"name": "Event team", "did": "did:web:desk.example", "type": "Organization"}
+      ]
+    },
+    "workWithMembers": {
+      "id": "zu://did:zu:ewvi7nxzyoun6zhxrhs64oiz/work/note/draft",
+      "type": "CreativeWork",
+      "name": "Notebook",
+      "hasPart": ["zu://did:web:desk.example/arc/item/talk"]
+    },
+    "collectionWithEvent": {
+      "id": "zu://did:web:edit.example/arc/channel/reader",
+      "type": "Collection",
+      "name": "Reader",
+      "creator": [
+        {"name": "Editors", "did": "did:web:edit.example", "type": "Organization"}
+      ],
+      "hasPart": [
+        "zu://did:web:desk.example/arc/item/talk",
+        "zu://did:web:media.example/arc/file/tape-session",
+        "zu://did:web:press.example/post/note/story",
+        "zu://did:web:words.example/arc/item/talk-en"
+      ],
+      "event": "zu://did:web:desk.example/ev/event/forum"
+    },
+    "signerAsField": {
+      "id": "zu://did:zu:ewvi7nxzyoun6zhxrhs64oiz/work/note/draft",
+      "type": "CreativeWork",
+      "name": "Notebook",
+      "by": "did:web:desk.example"
+    },
+    "uploaderAsField": {
+      "id": "zu://did:zu:ewvi7nxzyoun6zhxrhs64oiz/work/note/draft",
+      "type": "CreativeWork",
+      "name": "Notebook",
+      "uploader": {"name": "Event team", "did": "did:web:desk.example", "type": "Organization"}
+    },
+    "grantAsField": {
+      "id": "zu://did:zu:ewvi7nxzyoun6zhxrhs64oiz/work/note/draft",
+      "type": "CreativeWork",
+      "name": "Notebook",
+      "editor": "did:web:alice.example"
+    },
+    "duplicateId": [
+      {
+        "id": "zu://did:web:desk.example/arc/file/photo",
+        "type": "CreativeWork",
+        "name": "Audience",
+        "event": "zu://did:web:desk.example/ev/event/forum",
+        "creditText": "Uploaded by the event team."
+      },
+      {
+        "id": "zu://did:web:desk.example/arc/file/photo",
+        "type": "CreativeWork",
+        "name": "Audience",
+        "creator": [
+          {"name": "Studio", "type": "Organization"}
+        ],
+        "event": "zu://did:web:desk.example/ev/event/forum",
+        "creditText": "Photograph by Studio. Uploaded by the event team."
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "Separate credits for each object",
+      "read": ["forum", "talk", "sound", "report", "translation", "photo", "selection"],
+      "expect": {
+        "primary": {
+          "forum": ["Alice"],
+          "talk": ["Alice"],
+          "sound": ["Bob"],
+          "report": ["Newsroom"],
+          "translation": ["Alice"],
+          "photo": [],
+          "selection": ["Editors"]
+        },
+        "find": [
+          {"did": "did:web:alice.example", "field": "creator", "type": "CreativeWork", "result": []},
+          {
+            "did": "did:seat:bafyreiaukcick4csgzcof2dkniykspgpkjct43bn2grkhwlxas7z5rguvq",
+            "field": "creator",
+            "type": "CreativeWork",
+            "result": ["talk", "translation"]
+          },
+          {
+            "did": "did:seat:bafyreiaukcick4csgzcof2dkniykspgpkjct43bn2grkhwlxas7z5rguvq",
+            "field": "performer",
+            "type": "Event",
+            "result": ["forum"]
+          },
+          {"did": "did:web:desk.example", "field": "creator", "type": "CreativeWork", "result": []},
+          {"did": "did:web:desk.example", "field": "contributor", "type": "CreativeWork", "result": []},
+          {"did": "did:web:desk.example", "field": "organizer", "type": "Event", "result": ["forum"]},
+          {"did": "did:web:words.example", "field": "creator", "type": "CreativeWork", "result": []},
+          {
+            "did": "did:web:words.example",
+            "field": "translator",
+            "type": "CreativeWork",
+            "result": ["translation"]
+          },
+          {"did": "did:web:edit.example", "field": "creator", "type": "CreativeWork", "result": []},
+          {"did": "did:web:edit.example", "field": "creator", "type": "Collection", "result": ["selection"]},
+          {"did": "did:web:bob.example", "field": "creator", "type": "CreativeWork", "result": ["sound"]}
+        ],
+        "event": {
+          "source": "forum",
+          "from": ["talk", "sound", "report", "photo"],
+          "recordings": ["sound"],
+          "featured": ["talk"]
+        },
+        "links": {
+          "forum": {"workFeatured": ["talk"]},
+          "talk": {"event": "forum"},
+          "sound": {"recordedAt": "forum"},
+          "report": {"event": "forum", "isBasedOn": ["sound"], "citation": ["talk"]},
+          "translation": {"translationOfWork": "talk"},
+          "photo": {"event": "forum"},
+          "selection": {"hasPart": ["talk","sound","report","translation"]}
+        },
+        "incoming": {
+          "talk": {
+            "forum": ["workFeatured"],
+            "report": ["citation"],
+            "translation": ["translationOfWork"],
+            "selection": ["hasPart"]
+          }
+        }
+      }
+    },
+    {
+      "name": "A settled invitation matches both ways",
+      "read": ["forum", "talk", "sound", "report", "translation", "photo", "selection"],
+      "bindings": {"did:seat:bafyreiaukcick4csgzcof2dkniykspgpkjct43bn2grkhwlxas7z5rguvq": "did:web:alice.example"},
+      "expect": {
+        "find": [
+          {
+            "did": "did:web:alice.example",
+            "field": "creator",
+            "type": "CreativeWork",
+            "result": ["talk", "translation"]
+          },
+          {"did": "did:web:alice.example", "field": "performer", "type": "Event", "result": ["forum"]},
+          {
+            "did": "did:seat:bafyreiaukcick4csgzcof2dkniykspgpkjct43bn2grkhwlxas7z5rguvq",
+            "field": "creator",
+            "type": "CreativeWork",
+            "result": ["talk", "translation"]
+          },
+          {
+            "did": "did:seat:bafyreiaukcick4csgzcof2dkniykspgpkjct43bn2grkhwlxas7z5rguvq",
+            "field": "performer",
+            "type": "Event",
+            "result": ["forum"]
+          }
+        ],
+        "primary": {"talk": ["Alice"], "translation": ["Alice"]}
+      }
+    },
+    {
+      "name": "A second invitation has a different identity",
+      "read": ["talk", "reissued"],
+      "bindings": {"did:seat:bafyreibxi4ep753rtxkzphwioxkwzurin5wtz57mgf5dwjldfkvsr3bxxm": "did:web:alice.example"},
+      "expect": {
+        "find": [
+          {"did": "did:web:alice.example", "field": "creator", "type": "CreativeWork", "result": ["reissued"]},
+          {
+            "did": "did:seat:bafyreiaukcick4csgzcof2dkniykspgpkjct43bn2grkhwlxas7z5rguvq",
+            "field": "creator",
+            "type": "CreativeWork",
+            "result": ["talk"]
+          },
+          {
+            "did": "did:seat:bafyreibxi4ep753rtxkzphwioxkwzurin5wtz57mgf5dwjldfkvsr3bxxm",
+            "field": "creator",
+            "type": "CreativeWork",
+            "result": ["reissued"]
+          }
+        ],
+        "primary": {"talk": ["Alice"], "reissued": ["Alice"]}
+      }
+    },
+    {
+      "name": "One speaker also organizes",
+      "read": ["dual", "talk"],
+      "bindings": {"did:seat:bafyreiaukcick4csgzcof2dkniykspgpkjct43bn2grkhwlxas7z5rguvq": "did:web:alice.example"},
+      "expect": {
+        "primary": {"dual": ["Alice","Bob"]},
+        "find": [
+          {"did": "did:web:alice.example", "field": "performer", "type": "Event", "result": ["dual"]},
+          {"did": "did:web:alice.example", "field": "organizer", "type": "Event", "result": ["dual"]},
+          {"did": "did:web:desk.example", "field": "performer", "type": "Event", "result": []},
+          {"did": "did:web:desk.example", "field": "organizer", "type": "Event", "result": ["dual"]},
+          {"did": "did:web:bob.example", "field": "performer", "type": "Event", "result": ["dual"]}
+        ],
+        "combined": {"dual": ["Alice","Bob","Event team"]}
+      }
+    },
+    {
+      "name": "Preserve order and equal names until identities match",
+      "read": ["team"],
+      "expect": {
+        "primary": {"team": ["Bob","Alice","A.","Alice","Guest"]},
+        "find": [
+          {"did": "did:web:bob.example", "field": "creator", "type": "CreativeWork", "result": ["team"]},
+          {"did": "did:web:alice.example", "field": "creator", "type": "CreativeWork", "result": ["team"]},
+          {
+            "did": "did:zu:ewvi7nxzyoun6zhxrhs64oiz",
+            "field": "creator",
+            "type": "CreativeWork",
+            "result": ["team"]
+          },
+          {"did": "did:web:audio.example", "field": "creator", "type": "CreativeWork", "result": []},
+          {"did": "did:web:audio.example", "field": "contributor", "type": "CreativeWork", "result": ["team"]}
+        ]
+      }
+    },
+    {
+      "name": "The first occurrence of an identity keeps its place",
+      "read": ["team"],
+      "bindings": {"did:seat:bafyreiaukcick4csgzcof2dkniykspgpkjct43bn2grkhwlxas7z5rguvq": "did:web:alice.example"},
+      "expect": {
+        "primary": {"team": ["Bob","Alice","Alice","Guest"]},
+        "find": [
+          {"did": "did:web:alice.example", "field": "creator", "type": "CreativeWork", "result": ["team"]},
+          {
+            "did": "did:seat:bafyreiaukcick4csgzcof2dkniykspgpkjct43bn2grkhwlxas7z5rguvq",
+            "field": "creator",
+            "type": "CreativeWork",
+            "result": ["team"]
+          }
+        ]
+      }
+    },
+    {
+      "name": "Never infer a credit from organizing, uploading or a name in a note",
+      "read": ["noSpeaker", "photo", "oldWord"],
+      "expect": {
+        "primary": {"noSpeaker": [], "photo": [], "oldWord": []},
+        "find": [
+          {"did": "did:web:alice.example", "field": "creator", "type": "CreativeWork", "result": []},
+          {"did": "did:web:desk.example", "field": "creator", "type": "CreativeWork", "result": []},
+          {"did": "did:web:bob.example", "field": "creator", "type": "CreativeWork", "result": []},
+          {"did": "did:web:desk.example", "field": "performer", "type": "Event", "result": []}
+        ],
+        "combined": {"noSpeaker": ["Event team"]}
+      }
+    },
+    {
+      "name": "A name need not identify an account",
+      "read": ["forum", "credited"],
+      "expect": {
+        "primary": {"credited": ["Studio"]},
+        "find": [
+          {"did": "did:web:desk.example", "field": "creator", "type": "CreativeWork", "result": []},
+          {"did": "did:web:studio.example", "field": "creator", "type": "CreativeWork", "result": []}
+        ],
+        "links": {
+          "credited": {"event": "forum"}
+        }
+      }
+    },
+    {
+      "name": "A recording is unavailable to this reader",
+      "read": ["forum", "talk", "report", "translation", "photo", "selection"],
+      "expect": {
+        "links": {
+          "selection": {"hasPart": ["talk","report","translation"]},
+          "report": {"event": "forum", "citation": ["talk"]}
+        },
+        "find": [
+          {"did": "did:web:bob.example", "field": "creator", "type": "CreativeWork", "result": []}
+        ],
+        "event": {"source": "forum", "from": ["talk","report","photo"], "recordings": [], "featured": ["talk"]},
+        "incoming": {
+          "sound": {}
+        }
+      }
+    },
+    {
+      "name": "Withdraw a single credit and keep the work",
+      "read": ["forum", "withdrawn", "report", "translation"],
+      "bindings": {"did:seat:bafyreiaukcick4csgzcof2dkniykspgpkjct43bn2grkhwlxas7z5rguvq": "did:web:alice.example"},
+      "expect": {
+        "primary": {"withdrawn": [], "translation": ["Alice"]},
+        "find": [
+          {
+            "did": "did:web:alice.example",
+            "field": "creator",
+            "type": "CreativeWork",
+            "result": ["translation"]
+          },
+          {"did": "did:web:desk.example", "field": "creator", "type": "CreativeWork", "result": []}
+        ],
+        "links": {
+          "report": {"event": "forum", "citation": ["withdrawn"]},
+          "translation": {"translationOfWork": "withdrawn"},
+          "forum": {"workFeatured": ["withdrawn"]}
+        }
+      }
+    },
+    {
+      "name": "An event can feature a work of another origin",
+      "read": ["forum", "noorigin"],
+      "expect": {
+        "event": {"source": "forum", "from": [], "recordings": [], "featured": ["noorigin"]},
+        "links": {
+          "noorigin": {},
+          "forum": {"workFeatured": ["noorigin"]}
+        }
+      }
+    },
+    {
+      "name": "A citation and an adaptation can name one source",
+      "read": ["talk", "reportBoth"],
+      "expect": {
+        "links": {
+          "reportBoth": {"citation": ["talk","https://books.example/diary#page4"], "isBasedOn": ["talk"]}
+        },
+        "incoming": {
+          "talk": {"reportBoth": ["citation","isBasedOn"]}
+        }
+      }
+    },
+    {
+      "name": "Keep valid links when other targets are missing, mistyped or the source itself",
+      "read": ["forum", "talk", "badTargets"],
+      "expect": {
+        "links": {
+          "badTargets": {"citation": ["talk"]}
+        },
+        "primary": {"badTargets": ["Newsroom"]},
+        "incoming": {
+          "talk": {"forum": ["workFeatured"], "badTargets": ["citation"]}
+        }
+      }
+    },
+    {
+      "name": "An empty collection still has its own credit",
+      "read": ["empty", "nested"],
+      "expect": {
+        "primary": {"empty": ["Editors"], "nested": []},
+        "links": {
+          "empty": {},
+          "nested": {"hasPart": ["empty"]}
+        }
+      }
+    },
+    {
+      "name": "Removing a collection leaves the works",
+      "read": ["sound", "talk"],
+      "expect": {
+        "primary": {"sound": ["Bob"], "talk": ["Alice"]},
+        "links": {
+          "sound": {},
+          "talk": {}
+        },
+        "incoming": {
+          "talk": {},
+          "sound": {}
+        }
+      }
+    },
+    {
+      "name": "A removed work disappears from its referring objects",
+      "read": ["forum", "report", "translation", "selection", "sound"],
+      "expect": {
+        "links": {
+          "forum": {},
+          "report": {"event": "forum", "isBasedOn": ["sound"]},
+          "translation": {},
+          "selection": {"hasPart": ["sound","report","translation"]}
+        },
+        "event": {"source": "forum", "from": ["report","sound"], "recordings": ["sound"], "featured": []},
+        "incoming": {
+          "talk": {}
+        }
+      }
+    },
+    {
+      "name": "The same records in another city have no binding",
+      "read": ["talk", "forum"],
+      "expect": {
+        "find": [
+          {"did": "did:web:alice.example", "field": "creator", "type": "CreativeWork", "result": []},
+          {
+            "did": "did:seat:bafyreiaukcick4csgzcof2dkniykspgpkjct43bn2grkhwlxas7z5rguvq",
+            "field": "creator",
+            "type": "CreativeWork",
+            "result": ["talk"]
+          }
+        ]
+      }
+    },
+    {
+      "name": "A credit may give just a DID",
+      "read": ["signedName"],
+      "expect": {
+        "find": [
+          {
+            "did": "did:zu:ewvi7nxzyoun6zhxrhs64oiz",
+            "field": "creator",
+            "type": "CreativeWork",
+            "result": ["signedName"]
+          }
+        ],
+        "primary": {"signedName": ["did:zu:ewvi7nxzyoun6zhxrhs64oiz"]}
+      }
+    }
+  ]
+}

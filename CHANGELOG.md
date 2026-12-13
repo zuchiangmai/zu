@@ -2,6 +2,12 @@
 
 What each version of Zu v0.3 changed from the version before. Each version is marked by a git tag of the same name. Changes not yet released are listed under Unreleased.
 
+## v0.3.9 (2026-12-13)
+
+Added:
+
+- [Creators](specs/creator.md) is a new draft under App. It specifies how applications read credits and sources for works, events and collections. [Test vectors](vectors/creator.json) cover attribution, identity matching, corrections and references.
+
 ## v0.3.8 (2026-11-15)
 
 Added:
