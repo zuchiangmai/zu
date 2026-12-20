@@ -8,9 +8,9 @@ This draft defines what applications can say about each object and how to read t
 
 ## What a credit says
 
-A **credit** names a person or organization in relation to one object. A work credits its creators. An event credits its speakers or performers. A collection can credit the people who selected and arranged the works in it.
+A **credit** describes a contribution to one object. A work credits its creators. An event credits its speakers or performers. A collection can credit the people who selected and arranged the works in it. Each object can also credit [work by software agents and models](#agent-contributions).
 
-An application must have a statement about that object to give someone credit. Signing, uploading, publishing or keeping a record alone supplies no such statement. The same person may both upload and create a work. The application needs evidence of each fact separately.
+An application must have a statement about that object to give credit. Signing, uploading, publishing or keeping a record alone supplies no such statement. The same person may both upload and create a work. The application needs evidence of each fact separately.
 
 Credits do not pass from one object to another. A speaker need not have written the slides. Including a photograph in a collection gives the compiler no credit for taking it. A translation can name the original author and the translator separately.
 
@@ -89,6 +89,27 @@ A work shown at an event may have been made long before it. A work from an event
 
 A subtitle track or a language setting alone supplies no new work. A link alone establishes neither citation nor adaptation. A report can cite a talk and draw on its recording. If it both cites and adapts one work, keep both relations to that work.
 
+### Agent contributions
+
+A work, event or collection may have an `agent` list. Each entry describes one contribution by a software agent or model to that object. For example, an agent can interpret a talk live and later draft a recap. Credit the interpretation on the event and the draft on the recap.
+
+Each entry is a map. It must have `roleName` and at least one of `name` and `model`. The other fields are optional.
+
+| Field | Value |
+|---|---|
+| `name` | The agent’s name, as text. |
+| `url` | The agent’s public home page, under the same URL rules as a person’s home page. |
+| `operator` | A single map identifying the [person or organization](#people-and-organizations) running the agent. Use `name`, `did` or both. Only `type` and `url` may accompany them. |
+| `model` | Text identifying the model used for this contribution. Include the version when known. A model used directly needs no agent name. |
+| `roleName` | Text describing what the agent or model contributed, such as `Drafting` or `Live interpretation`. |
+| `with` | A list of DIDs of people or organizations who collaborated with the agent on this contribution. |
+
+Keep each model together with its role and collaborators. Use separate entries when an agent uses different models or performs different roles. Give credit for work used in the result. Omit discarded alternatives. A default model setting alone cannot establish which model contributed.
+
+Each value in `with` must match a `did` in `creator`, `contributor`, `translator`, `performer` or `organizer` on the same reading. Compare the strings before resolving stand-ins. If a credit uses a stand-in, copy that reference into `with`. Apply the [city’s identity mappings](#finding-a-persons-works) at lookup time.
+
+Supplying a model or signing a record alone does not establish who runs the agent. A person who runs an agent and works with it can appear in both `operator` and `with`. Absence of `with` leaves collaboration unspecified. Absence of `agent` leaves agent participation unspecified.
+
 ## Reading credits together
 
 Start with the objects and statements available to the reader in one city. Use the source application’s rules for accepting a statement. A proposed correction has no effect until accepted. The [choice of a current record](record.md#which-record-a-path-refers-to) applies within one path. It cannot choose between different signers’ claims to a credit.
@@ -96,6 +117,8 @@ Start with the objects and statements available to the reader in one city. Use t
 ### Primary credit
 
 On a work or collection, take `creator` in the order stated. On an event, take `performer` in the order stated. An application showing one primary credit line must use only these entries. If the field is absent, leave the primary credit empty.
+
+An `agent` entry creates no other credit. Keep the primary line empty even if the only named party is the agent’s operator.
 
 Keep `organizer` separate. If an organizer also speaks, retain both relations and show the person among the speakers. In a combined display, list all speakers and performers first, then the remaining organizers.
 
@@ -127,6 +150,34 @@ A change to one credit affects only the object it names. If a work loses its cre
 
 ## Examples
 
+### An editor works with a city’s agent
+
+Alice gave the talk. Bob chose the questions to cover and edited the recap. The city ran the agent that drafted it with Bob. Only Alice appears on the primary credit line.
+
+```json
+{
+  "id": "zu://did:web:desk.example/arc/article/recap",
+  "type": "CreativeWork",
+  "name": "A city remembers",
+  "creator": [{ "name": "Alice", "roleName": "Speaker" }],
+  "contributor": [{ "name": "Bob", "did": "did:web:bob.example", "roleName": "Editor" }],
+  "agent": [
+    {
+      "name": "Recap Agent",
+      "url": "https://city.example/agents/recap",
+      "operator": { "type": "Organization", "name": "City", "did": "did:web:city.example" },
+      "model": "example/writer-3.2",
+      "roleName": "Drafting",
+      "with": ["did:web:bob.example"]
+    }
+  ]
+}
+```
+
+Replacing Bob’s DID in `with` with `did:web:city.example` makes this reading invalid. The city appears only as the operator.
+
+### A photograph with a later credit
+
 The following reading is valid. The person who uploaded the photograph is known. The photographer is unknown.
 
 ```json
@@ -151,6 +202,8 @@ After the source accepts a credit for the photograph, the same path has this rea
   "creditText": "Photograph by Studio. Uploaded by the event team."
 }
 ```
+
+### Conflicting origins
 
 The following reading is invalid. The same work gives both `event` and `recordedAt`.
 
@@ -193,7 +246,7 @@ All three object types may carry the following notes.
 
 - [`creditText`](https://schema.org/creditText) is text for a reader. It can say who made a work, who uploaded it for them and whom to thank.
 - [`contributor`](https://schema.org/contributor) is an optional list of other people or organizations credited for their contributions.
-- [`roleName`](https://schema.org/roleName) on an entry is optional text describing that contribution or role. No classification is required.
+- [`roleName`](https://schema.org/roleName) is optional on a person or organization credit and required on an [agent contribution](#agent-contributions). No classification is required.
 
 Neither `creditText` nor `roleName` creates another relation. A contributor has no implied primary credit. Uploading alone confers no contributor credit. When an application knows who uploaded a file, it may keep the operation separately. In Schema.org an [`Action`](https://schema.org/Action) can give the uploader as its [`agent`](https://schema.org/agent) and the work as its [`object`](https://schema.org/object).
 
@@ -203,11 +256,15 @@ The linked terms use the meanings given by Schema.org. The maps above are a comp
 
 The `event` field, the `did` on a credit, and `creditText` on an event are local conventions. Omit them or qualify them separately when exporting. Do not translate `event` to `recordedAt` without evidence of a direct recording.
 
+The `agent` list is also local to Zu. Omit it or use a separate namespace for the list and its fields. Schema.org’s [`agent`](https://schema.org/agent) identifies the performer of an action.
+
 ## Security and Privacy Considerations
 
 A credit does not confer ownership, copyright, a license or authority to edit, publish, transfer or remove anything. Applications must decide each operation independently. The first creator in a list has no additional authority.
 
 Publishing a name, DID or source path can reveal an association. A stand-in can later resolve to a person. Check what may be disclosed before publishing the statement. Withholding a reference from a later reading cannot recall copies that readers already hold.
+
+An operator or a collaboration can reveal an association even when both parties have public profiles. When a credit disappears from a reading, remove any `with` references that no longer have a matching credit. Omit `with` if none remain.
 
 ## Possible Future Changes
 

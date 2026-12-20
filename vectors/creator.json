@@ -221,6 +221,92 @@
         {"name": "Event team", "did": "did:web:desk.example", "type": "Organization"}
       ]
     },
+    "recap": {
+      "id": "zu://did:web:desk.example/arc/article/recap",
+      "type": "CreativeWork",
+      "name": "A city remembers",
+      "creator": [{"name": "Alice", "roleName": "Speaker"}],
+      "contributor": [{"name": "Bob", "did": "did:web:bob.example", "roleName": "Editor"}],
+      "agent": [
+        {
+          "name": "Recap Agent",
+          "url": "https://city.example/agents/recap",
+          "operator": {"type": "Organization", "name": "City", "did": "did:web:city.example"},
+          "model": "example/writer-3.2",
+          "roleName": "Drafting",
+          "with": ["did:web:bob.example"]
+        }
+      ]
+    },
+    "recapWithoutEditor": {
+      "id": "zu://did:web:desk.example/arc/article/recap",
+      "type": "CreativeWork",
+      "name": "A city remembers",
+      "creator": [{"name": "Alice", "roleName": "Speaker"}],
+      "agent": [
+        {
+          "name": "Recap Agent",
+          "url": "https://city.example/agents/recap",
+          "operator": {"type": "Organization", "name": "City", "did": "did:web:city.example"},
+          "model": "example/writer-3.2",
+          "roleName": "Drafting"
+        }
+      ]
+    },
+    "transcript": {
+      "id": "zu://did:web:desk.example/arc/file/transcript",
+      "type": "CreativeWork",
+      "name": "Transcript",
+      "agent": [
+        {"name": "Transcriber", "operator": {"did": "did:web:city.example"}, "roleName": "Transcription"}
+      ]
+    },
+    "directModel": {
+      "id": "zu://did:web:words.example/arc/article/recap-en",
+      "type": "CreativeWork",
+      "name": "English recap",
+      "translator": [{"did": "did:web:words.example"}],
+      "agent": [
+        {"model": "example/polyglot-2", "roleName": "Translation", "with": ["did:web:words.example"]}
+      ]
+    },
+    "interpreted": {
+      "id": "zu://did:web:desk.example/ev/event/panel",
+      "type": "Event",
+      "name": "Panel",
+      "performer": [{"name": "Alice", "did": "did:seat:bafyreiaukcick4csgzcof2dkniykspgpkjct43bn2grkhwlxas7z5rguvq"}],
+      "organizer": [{"name": "Bob", "did": "did:web:bob.example"}],
+      "agent": [
+        {
+          "name": "Interpreter",
+          "roleName": "Live interpretation",
+          "with": ["did:seat:bafyreiaukcick4csgzcof2dkniykspgpkjct43bn2grkhwlxas7z5rguvq", "did:web:bob.example"]
+        }
+      ]
+    },
+    "readingList": {
+      "id": "zu://did:web:desk.example/arc/channel/list",
+      "type": "Collection",
+      "name": "Reading list",
+      "creator": [{"name": "Bob", "did": "did:web:bob.example"}],
+      "contributor": [{"name": "Alice", "did": "did:web:alice.example"}],
+      "agent": [
+        {
+          "name": "Library Agent",
+          "operator": {"type": "Person", "did": "did:web:bob.example"},
+          "model": "example/search-1",
+          "roleName": "Research",
+          "with": ["did:web:bob.example"]
+        },
+        {
+          "name": "Library Agent",
+          "operator": {"type": "Person", "did": "did:web:bob.example"},
+          "model": "example/writer-3.2",
+          "roleName": "Annotation",
+          "with": ["did:web:alice.example"]
+        }
+      ]
+    },
     "badTargets": {
       "id": "zu://did:web:press.example/post/note/story",
       "type": "CreativeWork",
@@ -442,6 +528,116 @@
       "type": "CreativeWork",
       "name": "Notebook",
       "editor": "did:web:alice.example"
+    },
+    "agentNotList": {
+      "id": "zu://did:web:desk.example/arc/article/recap", "type": "CreativeWork", "name": "Recap",
+      "agent": {"name": "Recap Agent", "roleName": "Drafting"}
+    },
+    "agentEmpty": {
+      "id": "zu://did:web:desk.example/arc/article/recap", "type": "CreativeWork", "name": "Recap",
+      "agent": []
+    },
+    "agentNull": {
+      "id": "zu://did:web:desk.example/arc/article/recap", "type": "CreativeWork", "name": "Recap",
+      "agent": null
+    },
+    "agentNotMap": {
+      "id": "zu://did:web:desk.example/arc/article/recap", "type": "CreativeWork", "name": "Recap",
+      "agent": ["Recap Agent"]
+    },
+    "agentMissingRole": {
+      "id": "zu://did:web:desk.example/arc/article/recap", "type": "CreativeWork", "name": "Recap",
+      "agent": [{"name": "Recap Agent"}]
+    },
+    "agentBlankRole": {
+      "id": "zu://did:web:desk.example/arc/article/recap", "type": "CreativeWork", "name": "Recap",
+      "agent": [{"model": "example/writer", "roleName": " "}]
+    },
+    "agentNoNameOrModel": {
+      "id": "zu://did:web:desk.example/arc/article/recap", "type": "CreativeWork", "name": "Recap",
+      "agent": [{"roleName": "Drafting", "operator": {"did": "did:web:city.example"}}]
+    },
+    "agentBlankName": {
+      "id": "zu://did:web:desk.example/arc/article/recap", "type": "CreativeWork", "name": "Recap",
+      "agent": [{"name": " ", "roleName": "Drafting", "model": "example/writer"}]
+    },
+    "agentBlankModel": {
+      "id": "zu://did:web:desk.example/arc/article/recap", "type": "CreativeWork", "name": "Recap",
+      "agent": [{"name": "Recap Agent", "roleName": "Drafting", "model": " "}]
+    },
+    "agentModelList": {
+      "id": "zu://did:web:desk.example/arc/article/recap", "type": "CreativeWork", "name": "Recap",
+      "agent": [{"name": "Recap Agent", "roleName": "Drafting", "model": ["example/writer", "example/search"]}]
+    },
+    "agentBadPage": {
+      "id": "zu://did:web:desk.example/arc/article/recap", "type": "CreativeWork", "name": "Recap",
+      "agent": [{"name": "Recap Agent", "roleName": "Drafting", "url": "https://reader@city.example/agent"}]
+    },
+    "agentEmptyUserInfo": {
+      "id": "zu://did:web:desk.example/arc/article/recap", "type": "CreativeWork", "name": "Recap",
+      "agent": [{"name": "Recap Agent", "roleName": "Drafting", "url": "https://@city.example/agent"}]
+    },
+    "agentDuplicate": {
+      "id": "zu://did:web:desk.example/arc/article/recap", "type": "CreativeWork", "name": "Recap",
+      "agent": [{"name": "Recap Agent", "roleName": "Drafting"}, {"roleName": "Drafting", "name": "Recap Agent"}]
+    },
+    "agentUnknownField": {
+      "id": "zu://did:web:desk.example/arc/article/recap", "type": "CreativeWork", "name": "Recap",
+      "agent": [{"name": "Recap Agent", "roleName": "Drafting", "job": "j1"}]
+    },
+    "agentOperatorList": {
+      "id": "zu://did:web:desk.example/arc/article/recap", "type": "CreativeWork", "name": "Recap",
+      "agent": [{"name": "Recap Agent", "roleName": "Drafting", "operator": [{"did": "did:web:city.example"}]}]
+    },
+    "agentOperatorNoIdentity": {
+      "id": "zu://did:web:desk.example/arc/article/recap", "type": "CreativeWork", "name": "Recap",
+      "agent": [{"name": "Recap Agent", "roleName": "Drafting", "operator": {"type": "Organization"}}]
+    },
+    "agentOperatorBadType": {
+      "id": "zu://did:web:desk.example/arc/article/recap", "type": "CreativeWork", "name": "Recap",
+      "agent": [{"name": "Recap Agent", "roleName": "Drafting", "operator": {"type": "SoftwareApplication", "name": "App"}}]
+    },
+    "agentOperatorKey": {
+      "id": "zu://did:web:desk.example/arc/article/recap", "type": "CreativeWork", "name": "Recap",
+      "agent": [{"name": "Recap Agent", "roleName": "Drafting", "operator": {"did": "did:key:example"}}]
+    },
+    "agentOperatorRole": {
+      "id": "zu://did:web:desk.example/arc/article/recap", "type": "CreativeWork", "name": "Recap",
+      "agent": [{"name": "Recap Agent", "roleName": "Drafting", "operator": {"did": "did:web:city.example", "roleName": "Editor"}}]
+    },
+    "agentWithScalar": {
+      "id": "zu://did:web:desk.example/arc/article/recap", "type": "CreativeWork", "name": "Recap",
+      "contributor": [{"name": "Bob", "did": "did:web:bob.example"}],
+      "agent": [{"name": "Recap Agent", "roleName": "Drafting", "with": "did:web:bob.example"}]
+    },
+    "agentWithEmpty": {
+      "id": "zu://did:web:desk.example/arc/article/recap", "type": "CreativeWork", "name": "Recap",
+      "agent": [{"name": "Recap Agent", "roleName": "Drafting", "with": []}]
+    },
+    "agentWithDuplicate": {
+      "id": "zu://did:web:desk.example/arc/article/recap", "type": "CreativeWork", "name": "Recap",
+      "contributor": [{"name": "Bob", "did": "did:web:bob.example"}],
+      "agent": [{"name": "Recap Agent", "roleName": "Drafting", "with": ["did:web:bob.example", "did:web:bob.example"]}]
+    },
+    "agentWithName": {
+      "id": "zu://did:web:desk.example/arc/article/recap", "type": "CreativeWork", "name": "Recap",
+      "contributor": [{"name": "Bob", "did": "did:web:bob.example"}],
+      "agent": [{"name": "Recap Agent", "roleName": "Drafting", "with": ["Bob"]}]
+    },
+    "agentWithOperatorOnly": {
+      "id": "zu://did:web:desk.example/arc/article/recap", "type": "CreativeWork", "name": "Recap",
+      "contributor": [{"name": "Bob", "did": "did:web:bob.example"}],
+      "agent": [{"name": "Recap Agent", "roleName": "Drafting", "operator": {"did": "did:web:city.example"}, "with": ["did:web:city.example"]}]
+    },
+    "agentWithUncredited": {
+      "id": "zu://did:web:desk.example/arc/article/recap", "type": "CreativeWork", "name": "Recap",
+      "contributor": [{"name": "Bob", "did": "did:web:bob.example"}],
+      "agent": [{"name": "Recap Agent", "roleName": "Drafting", "with": ["did:web:bob.example", "did:web:alice.example"]}]
+    },
+    "agentWithResolvedDid": {
+      "id": "zu://did:web:desk.example/arc/article/recap", "type": "CreativeWork", "name": "Recap",
+      "creator": [{"did": "did:seat:bafyreiaukcick4csgzcof2dkniykspgpkjct43bn2grkhwlxas7z5rguvq"}],
+      "agent": [{"name": "Recap Agent", "roleName": "Drafting", "with": ["did:web:alice.example"]}]
     },
     "duplicateId": [
       {
@@ -791,6 +987,34 @@
             "type": "CreativeWork",
             "result": ["talk"]
           }
+        ]
+      }
+    },
+    {
+      "name": "An agent, its operator and its collaborators do not change primary credits",
+      "read": ["recap", "transcript", "directModel", "interpreted", "readingList"],
+      "bindings": {"did:seat:bafyreiaukcick4csgzcof2dkniykspgpkjct43bn2grkhwlxas7z5rguvq": "did:web:alice.example"},
+      "expect": {
+        "primary": {"recap": ["Alice"], "transcript": [], "directModel": [], "interpreted": ["Alice"], "readingList": ["Bob"]},
+        "combined": {"interpreted": ["Alice", "Bob"]},
+        "find": [
+          {"did": "did:web:city.example", "field": "creator", "type": "CreativeWork", "result": []},
+          {"did": "did:web:city.example", "field": "contributor", "type": "CreativeWork", "result": []},
+          {"did": "did:web:bob.example", "field": "creator", "type": "CreativeWork", "result": []},
+          {"did": "did:web:bob.example", "field": "contributor", "type": "CreativeWork", "result": ["recap"]},
+          {"did": "did:web:words.example", "field": "translator", "type": "CreativeWork", "result": ["directModel"]},
+          {"did": "did:web:alice.example", "field": "performer", "type": "Event", "result": ["interpreted"]},
+          {"did": "did:web:alice.example", "field": "creator", "type": "Collection", "result": []}
+        ]
+      }
+    },
+    {
+      "name": "Withdraw the editor credit and its collaboration reference, keeping the draft credit",
+      "read": ["recapWithoutEditor"],
+      "expect": {
+        "primary": {"recapWithoutEditor": ["Alice"]},
+        "find": [
+          {"did": "did:web:bob.example", "field": "contributor", "type": "CreativeWork", "result": []}
         ]
       }
     },

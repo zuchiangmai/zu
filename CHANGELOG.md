@@ -2,6 +2,12 @@
 
 What each version of Zu v0.3 changed from the version before. Each version is marked by a git tag of the same name. Changes not yet released are listed under Unreleased.
 
+## v0.3.10 (2026-12-20)
+
+Added:
+
+- [Creators](specs/creator.md#agent-contributions) adds an optional `agent` list to readings of works, events and collections. Each contribution pairs a role with an agent or model and can name its operator and collaborators. [Test vectors](vectors/creator.json) cover direct model use, multiple models, collaboration and credit corrections. Primary credits stay unchanged.
+
 ## v0.3.9 (2026-12-13)
 
 Added:
